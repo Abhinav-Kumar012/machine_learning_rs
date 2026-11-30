@@ -11,7 +11,7 @@ fn run() -> Result<(), Box<dyn Error>> {
 	let ldf = LazyCsvReader::new(PlRefPath::new(format!("{}/train.csv", DSET_PATH)))
 		.with_has_header(true)
 		.finish()?;
-	print!("{:#?}",ldf.collect()?);
+	print!("{:#?}", ldf.collect()?);
 
 	Ok(())
 }
