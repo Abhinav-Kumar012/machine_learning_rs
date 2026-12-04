@@ -37,8 +37,8 @@ fn set_options(url: impl AsRef<str>) -> Result<Easy, curl::Error> {
 fn create_path_file(path: impl AsRef<Path>) -> io::Result<File> {
 	if let Some(parent) = path.as_ref().parent() {
 		create_dir_all(parent)?;
-	};
-	let mut file = File::create(path)?;
+	}
+	let file = File::create(path)?;
 	Ok(file)
 }
 
