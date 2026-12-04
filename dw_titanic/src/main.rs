@@ -9,11 +9,20 @@ use std::{
 const URL_TITANIC: &str = "https://www.kaggle.com/api/v1/datasets/download/yasserh/titanic-dataset";
 const FILE_PATH: &str = "data/titanic/titanic.zip";
 
+// custom error wrapper
 #[derive(Debug)]
 enum MyErrors {
 	CurlError(curl::Error),
 	IoError(io::Error),
 }
+
+/*
+setting options using the following command
+```sh
+curl -L -o <path> <url> --libcurl -
+```
+prints the c code for libcurl binding to stdout of the command `curl -L -o <path> <url>`
+*/
 
 fn set_options(url: impl AsRef<str>) -> Result<Easy, curl::Error> {
 	let mut easy = Easy::new();
@@ -24,6 +33,7 @@ fn set_options(url: impl AsRef<str>) -> Result<Easy, curl::Error> {
 	Ok(easy)
 }
 
+// create file and path if not exist
 fn create_path_file(path: impl AsRef<Path>) -> io::Result<File> {
 	if let Some(parent) = path.as_ref().parent() {
 		create_dir_all(parent)?;
@@ -32,6 +42,7 @@ fn create_path_file(path: impl AsRef<Path>) -> io::Result<File> {
 	Ok(file)
 }
 
+//perform the download and transfer to file propigate errors if necessary
 fn dwload(
 	file_path: impl AsRef<Path>,
 	url: impl AsRef<str>,
@@ -50,8 +61,8 @@ fn dwload(
 fn main() {
 	let mut fp = FILE_PATH;
 	let mut url_res = URL_TITANIC;
-	let args: Vec<String> = env::args().skip(1).collect();
-	if (args.len() >= 2) {
+	let args: Vec<String> = env::args().skip(1).take(2).collect();
+	if args.len() == 2 {
 		fp = &args[1];
 		url_res = &args[0];
 	}
